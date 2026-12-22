@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens
+﻿package com.anydev.floo.ui.screens
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -41,7 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -114,16 +113,14 @@ fun ManageProductScreen(
                         onClick = {
                             val parsedPrice = parseRupiahDigits(priceText, existingProduct?.dailyPrice ?: 250_000)
                             val parsedDeposit = parseRupiahDigits(depositText, existingProduct?.deposit ?: 350_000)
-                            val saved = if (existingProduct != null) {
-                                existingProduct.copy(
-                                    title = name.ifBlank { existingProduct.title },
-                                    dailyPrice = parsedPrice,
-                                    deposit = parsedDeposit,
-                                    specialTerms = specialTerms,
-                                    bookedDays = blockedDays,
-                                )
-                            } else {
-                                RentalProduct(
+                            val saved = existingProduct?.copy(
+                                title = name.ifBlank { existingProduct.title },
+                                dailyPrice = parsedPrice,
+                                deposit = parsedDeposit,
+                                specialTerms = specialTerms,
+                                bookedDays = blockedDays,
+                            )
+                                ?: RentalProduct(
                                     id = "produk-${System.currentTimeMillis()}",
                                     title = name.ifBlank { "Barang Sewa Baru" },
                                     description = "Barang sewa baru ditambahkan melalui dashboard toko.",
@@ -143,11 +140,9 @@ fun ManageProductScreen(
                                     defaultSelectedDays = setOf(20, 21),
                                     specialTerms = specialTerms,
                                 )
-                            }
                             onSave(saved)
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        testTag = "save_product_button",
                     )
                 }
             },
@@ -205,7 +200,7 @@ fun ManageProductScreen(
                                             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                                         )
                                     }
-                                    .testTag("add_product_photo_button"),
+                                    ,
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
@@ -234,7 +229,6 @@ fun ManageProductScreen(
                             label = "Nama Barang",
                             value = name,
                             onValueChange = { name = it },
-                            testTag = "product_name_input",
                         )
 
                         Row(
@@ -246,14 +240,12 @@ fun ManageProductScreen(
                                 value = priceText,
                                 onValueChange = { priceText = it },
                                 modifier = Modifier.weight(1f),
-                                testTag = "product_price_input",
                             )
                             ManageInputField(
                                 label = "Nominal Deposit",
                                 value = depositText,
                                 onValueChange = { depositText = it },
                                 modifier = Modifier.weight(1f),
-                                testTag = "product_deposit_input",
                             )
                         }
 
@@ -263,7 +255,6 @@ fun ManageProductScreen(
                             onValueChange = { specialTerms = it },
                             singleLine = false,
                             minLines = 2,
-                            testTag = "product_terms_input",
                         )
                     }
                 }
@@ -339,8 +330,7 @@ fun ManageProductScreen(
                                                 } else {
                                                     blockedDays + day
                                                 }
-                                            }
-                                            .testTag("block_day_$day"),
+                                            },
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Text(
@@ -375,7 +365,7 @@ private fun ManageInputField(
     modifier: Modifier = Modifier,
     singleLine: Boolean = true,
     minLines: Int = 1,
-    testTag: String,
+    
 ) {
     Column(
         modifier = modifier,
@@ -399,8 +389,7 @@ private fun ManageInputField(
                 focusedContainerColor = MaterialTheme.colorScheme.surface,
             ),
             modifier = Modifier
-                .fillMaxWidth()
-                .testTag(testTag),
+                .fillMaxWidth(),
         )
     }
 }

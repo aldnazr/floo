@@ -54,10 +54,28 @@ data class ReturnClaimRoute(
 ) : FlooRoute
 
 @Serializable
+data object OrdersRoute : FlooRoute
+
+@Serializable
 data object ChatRoute : FlooRoute
 
 @Serializable
 data object ProfileRoute : FlooRoute
+
+@Serializable
+data object SettingsRoute : FlooRoute
+
+@Serializable
+data object ChangePasswordRoute : FlooRoute
+
+@Serializable
+data object WhatsAppNumberRoute : FlooRoute
+
+@Serializable
+data object PayoutAccountRoute : FlooRoute
+
+@Serializable
+data object TermsPrivacyRoute : FlooRoute
 
 @Serializable
 data object StoreDashboardRoute : FlooRoute

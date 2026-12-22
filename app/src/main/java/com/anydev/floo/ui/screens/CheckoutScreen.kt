@@ -34,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.anydev.floo.data.FlooMockData
 import com.anydev.floo.data.RentalProduct
@@ -81,7 +80,6 @@ fun CheckoutScreen(
                         enabled = agreedTerms,
                         onClick = { onProceedToPayment(selectedShipping.title, selectedShipping.fee) },
                         modifier = Modifier.fillMaxWidth(),
-                        testTag = "proceed_to_payment_button",
                     )
                 }
             },
@@ -176,8 +174,7 @@ fun CheckoutScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(12.dp))
-                                .clickable { selectedShipping = option }
-                                .testTag("shipping_${option.id}"),
+                                .clickable { selectedShipping = option },
                             shape = RoundedCornerShape(12.dp),
                             color = MaterialTheme.colorScheme.surfaceContainerLowest,
                             border = BorderStroke(
@@ -299,7 +296,6 @@ fun CheckoutScreen(
                             colors = CheckboxDefaults.colors(
                                 checkedColor = MaterialTheme.colorScheme.primary,
                             ),
-                            modifier = Modifier.testTag("terms_checkbox"),
                         )
                         Text(
                             text = "Saya bersedia menjaga barang dan mengembalikan tepat waktu. Keterlambatan dikenakan denda Rp 15.000/jam.",

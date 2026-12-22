@@ -42,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -149,8 +148,7 @@ fun LoginScreen(
                                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                             ),
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("login_email_input"),
+                                .fillMaxWidth(),
                         )
                     }
 
@@ -208,8 +206,7 @@ fun LoginScreen(
                                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                             ),
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("login_password_input"),
+                                .fillMaxWidth(),
                         )
                     }
 
@@ -219,7 +216,6 @@ fun LoginScreen(
                         text = "Masuk Sekarang",
                         onClick = onLoginSuccess,
                         modifier = Modifier.fillMaxWidth(),
-                        testTag = "login_submit_button",
                     )
                 }
             }
@@ -243,8 +239,7 @@ fun LoginScreen(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(onClick = onNavigateToRegister)
-                        .padding(horizontal = 4.dp, vertical = 8.dp)
-                        .testTag("go_to_register_button"),
+                        .padding(horizontal = 4.dp, vertical = 8.dp),
                 )
             }
         }

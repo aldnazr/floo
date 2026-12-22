@@ -32,6 +32,14 @@ val FlooMonoSmall = TextStyle(
     letterSpacing = 0.sp,
 )
 
+val FlooMonoBody = TextStyle(
+    fontFamily = RedHatMono,
+    fontWeight = FontWeight.Medium,
+    fontSize = 14.sp,
+    lineHeight = 20.sp,
+    letterSpacing = 0.1.sp,
+)
+
 val FlooTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = InstrumentSans,

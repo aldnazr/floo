@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens
+﻿package com.anydev.floo.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -36,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.anydev.floo.ui.components.FlooCard
@@ -113,21 +112,18 @@ fun RegisterScreen(
                             state = nameState,
                             label = "Nama Lengkap",
                             placeholder = "Contoh: Nadia Pratama",
-                            testTag = "register_name_input",
                         )
                         RegisterTextField(
                             state = emailState,
                             label = "Email",
                             placeholder = "nama@email.com",
                             keyboardType = KeyboardType.Email,
-                            testTag = "register_email_input",
                         )
                         RegisterTextField(
                             state = whatsappState,
                             label = "Nomor WhatsApp",
                             placeholder = "0812-3456-7890",
                             keyboardType = KeyboardType.Phone,
-                            testTag = "register_wa_input",
                         )
                         RegisterTextField(
                             state = addressState,
@@ -135,14 +131,12 @@ fun RegisterScreen(
                             placeholder = "Jl. Mayjen Sungkono No. 45, Surabaya Barat",
                             singleLine = false,
                             minLines = 2,
-                            testTag = "register_address_input",
                         )
                         RegisterTextField(
                             state = passwordState,
                             label = "Kata Sandi",
                             placeholder = "Minimal 8 karakter",
                             isPassword = true,
-                            testTag = "register_password_input",
                         )
 
                         Spacer(modifier = Modifier.height(4.dp))
@@ -151,7 +145,6 @@ fun RegisterScreen(
                             text = "Daftar & Mulai Sewa",
                             onClick = onRegisterSuccess,
                             modifier = Modifier.fillMaxWidth(),
-                            testTag = "register_submit_button",
                         )
                     }
                 }
@@ -191,7 +184,6 @@ private fun RegisterTextField(
     singleLine: Boolean = true,
     minLines: Int = 1,
     isPassword: Boolean = false,
-    testTag: String = "",
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val shape = RoundedCornerShape(12.dp)
@@ -203,7 +195,6 @@ private fun RegisterTextField(
         )
         val fieldModifier = modifier
             .fillMaxWidth()
-            .testTag(testTag)
 
         Text(
             text = label,

@@ -49,6 +49,28 @@ data class RentalProduct(
     val specialTerms: String = "Wajib foto unboxing saat diterima dan kembalikan barang dalam kondisi bersih serta lengkap.",
 )
 
+enum class OrderStatus(val filterLabel: String) {
+    ACTIVE("Sedang Disewa"),
+    PENDING("Menunggu"),
+    DONE("Selesai"),
+}
+
+data class OrderRecord(
+    val invoiceId: String,
+    val status: OrderStatus,
+    val statusBadgeText: String,
+    val productId: String,
+    val dateRangeLabel: String,
+    val returnDeadlineLabel: String,
+    val metaSubtitle: String,
+    val totalLabel: String,
+    val totalAmount: Int,
+    val rentalDays: Int = 2,
+    val shippingName: String = "Kurir Instan (1–3 Jam)",
+    val shippingFee: Int = 25_000,
+    val actionLabel: String,
+)
+
 data class ChatThread(
     val id: String,
     val storeName: String,
@@ -57,6 +79,7 @@ data class ChatThread(
     val unreadCount: Int,
     val avatarUrl: String,
     val productTitle: String,
+    val isFromStore: Boolean,
 )
 
 data class ShippingOption(
@@ -311,34 +334,103 @@ object FlooMockData {
         ),
     )
 
+    val initialOrders: List<OrderRecord> = listOf(
+        OrderRecord(
+            invoiceId = "FLOO-20260518-8492",
+            status = OrderStatus.ACTIVE,
+            statusBadgeText = "Sedang Disewa",
+            productId = "2",
+            dateRangeLabel = "20–22 Mei 2026",
+            returnDeadlineLabel = "22 Mei, 17:00 WIB",
+            metaSubtitle = "20–22 Mei 2026 • Sisa 2 hari 14 jam",
+            totalLabel = "Total + Deposit",
+            totalAmount = 1_125_000,
+            rentalDays = 3,
+            actionLabel = "Detail & Bukti",
+        ),
+        OrderRecord(
+            invoiceId = "FLOO-20260521-9104",
+            status = OrderStatus.PENDING,
+            statusBadgeText = "Menunggu Bayar",
+            productId = "6",
+            dateRangeLabel = "24–25 Mei 2026",
+            returnDeadlineLabel = "25 Mei, 17:00 WIB",
+            metaSubtitle = "24–25 Mei 2026 • Kurir Instan",
+            totalLabel = "Total Tagihan",
+            totalAmount = 525_000,
+            rentalDays = 2,
+            actionLabel = "Bayar Simulasi",
+        ),
+        OrderRecord(
+            invoiceId = "FLOO-20260502-6031",
+            status = OrderStatus.DONE,
+            statusBadgeText = "Selesai • Deposit Cair",
+            productId = "4",
+            dateRangeLabel = "2–4 Mei 2026",
+            returnDeadlineLabel = "4 Mei, 17:00 WIB",
+            metaSubtitle = "2–4 Mei 2026 • Deposit kembali Rp 100.000",
+            totalLabel = "Total Sewa",
+            totalAmount = 225_000,
+            rentalDays = 3,
+            actionLabel = "Sewa Lagi",
+        ),
+    )
+
     val chatThreads: List<ChatThread> = listOf(
         ChatThread(
             id = "chat-1",
             storeName = "Lensa Kita Surabaya",
-            lastMessage = "Unit Kamera Mirrorless Sony A7 sudah dicek & siap kirim jam 09:00.",
-            timestamp = "10:18",
+            lastMessage = "Barang sudah siap diambil atau dikirim kurir instan ya Kak.",
+            timestamp = "10:24",
             unreadCount = 2,
-            avatarUrl = FlooImageUrls.AVATAR_LENSA_KITA,
+            avatarUrl = FlooImageUrls.CAMERA_SONY_A7,
             productTitle = "Kamera Mirrorless Sony A7",
+            isFromStore = true,
         ),
         ChatThread(
             id = "chat-2",
-            storeName = "Outdoor Pro Jatim",
-            lastMessage = "Include footprint dan 12 pasak cadangan ya kak.",
+            storeName = "PlayHub Surabaya",
+            lastMessage = "Unit tersedia untuk tanggal 24–25 Mei, sudah termasuk kabel USB-C.",
             timestamp = "Kemarin",
-            unreadCount = 0,
-            avatarUrl = FlooImageUrls.AVATAR_LENSA_KITA,
-            productTitle = "Tenda Camping Dome",
+            unreadCount = 1,
+            avatarUrl = FlooImageUrls.PS5_DUALSENSE,
+            productTitle = "Controller PS5 DualSense",
+            isFromStore = true,
         ),
         ChatThread(
             id = "chat-3",
-            storeName = "Lensa Kita Surabaya",
-            lastMessage = "Baterai tambahan Drone DJI Mavic Pro sudah terisi penuh 100%.",
-            timestamp = "16 Mei",
+            storeName = "Outdoor Pro Jatim",
+            lastMessage = "Terima kasih, kondisi tenda bersih & lengkap. Deposit sudah cair!",
+            timestamp = "4 Mei",
             unreadCount = 0,
-            avatarUrl = FlooImageUrls.AVATAR_LENSA_KITA,
-            productTitle = "Drone DJI Mavic Pro",
+            avatarUrl = FlooImageUrls.CAMPING_TENT_DOME,
+            productTitle = "Tenda Camping Dome",
+            isFromStore = true,
         ),
+        ChatThread(
+            id = "chat-4",
+            storeName = "Visual Rent SBY",
+            lastMessage = "Sudah termasuk kabel HDMI dan tas penyimpanan proyektor ya kak.",
+            timestamp = "28 Apr",
+            unreadCount = 0,
+            avatarUrl = FlooImageUrls.PROJECTOR_BENQ_WXGA,
+            productTitle = "Proyektor BenQ WXGA",
+            isFromStore = true,
+        ),
+    )
+
+    val payoutBanks = listOf(
+        "Bank BCA",
+        "Bank Mandiri",
+        "Bank BRI",
+        "Bank BNI",
+        "GoPay",
+        "OVO",
+    )
+
+    val appLanguages = listOf(
+        "Indonesia",
+        "English",
     )
 
     val notifications = listOf(

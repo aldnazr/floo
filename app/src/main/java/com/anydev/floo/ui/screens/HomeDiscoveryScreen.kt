@@ -53,7 +53,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -128,7 +127,6 @@ fun HomeDiscoveryScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         // Top location + actions row
                         Row(
@@ -141,8 +139,7 @@ fun HomeDiscoveryScreen(
                                     .minimumInteractiveComponentSize()
                                     .clip(RoundedCornerShape(12.dp))
                                     .clickable { showLocationDialog = true }
-                                    .padding(end = 8.dp)
-                                    .testTag("location_picker_button"),
+                                    .padding(end = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
@@ -185,61 +182,38 @@ fun HomeDiscoveryScreen(
                                 }
                             }
 
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(0.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Box {
-                                    FlooCircleIconButton(
-                                        icon = chat_bubble,
-                                        contentDescription = "Pesan masuk",
-                                        onClick = { onTabSelected(FlooBottomTab.CHAT) },
-                                        testTag = "home_chat_button",
+                            Box {
+                                FlooCircleIconButton(
+                                    icon = notifications,
+                                    contentDescription = "Notifikasi, 3 belum dibaca",
+                                    onClick = { showNotificationsDialog = true },
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .offset(x = (-4).dp, y = 4.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.surface)
+                                        .padding(1.5.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.error)
+                                        .padding(horizontal = 5.dp, vertical = 1.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(
+                                        text = "3",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onError,
                                     )
-                                    Box(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .offset(x = (-6).dp, y = 6.dp)
-                                            .size(10.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.surface)
-                                            .padding(1.5.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.error),
-                                    )
-                                }
-                                Box {
-                                    FlooCircleIconButton(
-                                        icon = notifications,
-                                        contentDescription = "Notifikasi, 3 belum dibaca",
-                                        onClick = { showNotificationsDialog = true },
-                                        testTag = "home_notifications_button",
-                                    )
-                                    Box(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .offset(x = (-4).dp, y = 4.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.surface)
-                                            .padding(1.5.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.error)
-                                            .padding(horizontal = 5.dp, vertical = 1.dp),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Text(
-                                            text = "3",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onError,
-                                        )
-                                    }
                                 }
                             }
                         }
 
                         // Search bar + Quick Date pill
                         Surface(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp, bottom = 6.dp),
                             shape = RoundedCornerShape(12.dp),
                             color = MaterialTheme.colorScheme.surfaceContainerLowest,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -266,8 +240,7 @@ fun HomeDiscoveryScreen(
                                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                                     modifier = Modifier
                                         .weight(1f)
-                                        .padding(vertical = 6.dp)
-                                        .testTag("home_search_input"),
+                                        .padding(vertical = 6.dp),
                                     decorator = { innerTextField ->
                                         Box(
                                             modifier = Modifier.fillMaxWidth(),
@@ -309,8 +282,7 @@ fun HomeDiscoveryScreen(
                                             horizontal = 10.dp, vertical = 0.dp
                                         ),
                                         modifier = Modifier
-                                            .height(32.dp)
-                                            .testTag("quick_date_button"),
+                                            .height(32.dp),
                                     ) {
                                         Icon(
                                             imageVector = calendar_month,
@@ -328,7 +300,10 @@ fun HomeDiscoveryScreen(
                             }
                         }
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    HorizontalDivider(
+                        thickness = 0.75.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
                 }
             },
             bottomBar = {
@@ -363,8 +338,7 @@ fun HomeDiscoveryScreen(
                                 modifier = Modifier
                                     .minimumInteractiveComponentSize()
                                     .clip(CircleShape)
-                                    .clickable { selectedCategory = category }
-                                    .testTag("category_${category.id}"),
+                                    .clickable { selectedCategory = category },
                                 shape = CircleShape,
                                 color = if (isSelected) {
                                     MaterialTheme.colorScheme.primary
@@ -590,8 +564,7 @@ private fun ProductGridCard(
     Surface(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick)
-            .testTag("product_card_${product.id}"),
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),

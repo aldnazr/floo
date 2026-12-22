@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens
+﻿package com.anydev.floo.ui.screens
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -122,7 +122,6 @@ fun OrderDetailScreen(
                                         leadingIcon = assignment_return,
                                         onClick = onReturnClick,
                                         modifier = Modifier.fillMaxWidth(),
-                                        testTag = "return_item_button",
                                     )
                                 }
                             } else {
@@ -132,7 +131,6 @@ fun OrderDetailScreen(
                                         leadingIcon = assignment_return,
                                         onClick = onReturnClick,
                                         modifier = Modifier.fillMaxWidth(),
-                                        testTag = "return_item_button",
                                     )
                                 }
                             }
@@ -328,7 +326,6 @@ fun OrderDetailScreen(
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            testTag = "upload_unboxing_button",
                         )
                     }
                 }

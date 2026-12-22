@@ -65,6 +65,12 @@ dependencies {
     // Coil
     implementation(libs.coil.compose)
 
+    // Datastore
+    implementation(libs.androidx.datastore.preferences)
+
+    //coroutines
+    implementation(libs.kotlinx.coroutines.android)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

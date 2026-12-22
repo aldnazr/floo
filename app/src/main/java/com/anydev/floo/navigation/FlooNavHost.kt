@@ -8,11 +8,21 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.anydev.floo.data.FlooMockData
+import com.anydev.floo.data.FlooPreferencesStore
+import com.anydev.floo.data.FlooUserPreferences
 import com.anydev.floo.data.UserRole
 import com.anydev.floo.state.FlooAppState
 import com.anydev.floo.state.rememberFlooAppState
@@ -28,13 +38,31 @@ import com.anydev.floo.ui.screens.ProductDetailScreen
 import com.anydev.floo.ui.screens.ProfileSwitchRoleScreen
 import com.anydev.floo.ui.screens.RegisterScreen
 import com.anydev.floo.ui.screens.ReturnClaimScreen
+import com.anydev.floo.ui.screens.SettingsScreen
 import com.anydev.floo.ui.screens.StoreDashboardScreen
+import com.anydev.floo.ui.screens.ChangePasswordScreen
+import com.anydev.floo.ui.screens.OrdersListScreen
+import com.anydev.floo.ui.screens.PayoutAccountScreen
+import com.anydev.floo.ui.screens.TermsPrivacyScreen
+import com.anydev.floo.ui.screens.WhatsAppNumberScreen
+import kotlinx.coroutines.launch
 
 @Composable
 fun FlooNavHost(
     appState: FlooAppState = rememberFlooAppState(),
 ) {
     val backStack = rememberNavBackStack(HomeRoute)
+
+    var products by remember { mutableStateOf(FlooMockData.initialProducts) }
+    val context = LocalContext.current
+    val preferencesStore = remember(context.applicationContext) {
+        FlooPreferencesStore(context.applicationContext)
+    }
+    val preferences by preferencesStore.preferencesFlow.collectAsStateWithLifecycle(
+        initialValue = FlooUserPreferences(),
+    )
+
+    val scope = rememberCoroutineScope()
 
     fun navigateTopTab(tab: FlooBottomTab) {
         backStack.navigateTopTab(tab)
@@ -54,8 +82,7 @@ fun FlooNavHost(
             )
         },
         popTransitionSpec = {
-            fadeIn(tween(180)) togetherWith
-                    (fadeOut(tween(150)) + slideOutHorizontally(tween(180)) { it / 8 })
+            fadeIn(tween(180)) togetherWith (fadeOut(tween(150)) + slideOutHorizontally(tween(180)) { it / 8 })
         },
         entryProvider = entryProvider {
             entry<LoginRoute> {
@@ -153,9 +180,44 @@ fun FlooNavHost(
                 )
             }
 
+            entry<OrdersRoute> {
+                OrdersListScreen(
+                    orders = FlooMockData.initialOrders,
+                    products = products,
+                    onOpenOrderDetail = { order ->
+                        backStack.add(
+                            OrderDetailRoute(
+                                invoiceId = order.invoiceId,
+                                productId = order.productId,
+                                dateRangeLabel = order.dateRangeLabel,
+                                returnDeadlineLabel = order.returnDeadlineLabel,
+                            ),
+                        )
+                    },
+                    onOpenPayment = { order ->
+                        backStack.add(
+                            PaymentSimulationRoute(
+                                productId = order.productId,
+                                rentalDays = order.rentalDays,
+                                dateRangeLabel = order.dateRangeLabel,
+                                returnDeadlineLabel = order.returnDeadlineLabel,
+                                shippingName = order.shippingName,
+                                shippingFee = order.shippingFee,
+                                invoiceId = order.invoiceId,
+                            ),
+                        )
+                    },
+                    onRentAgain = { productId ->
+                        backStack.add(ProductDetailRoute(productId = productId))
+                    },
+                    onTabSelected = ::navigateTopTab,
+                )
+            }
+
             entry<OrderDetailRoute> { route ->
                 val product = appState.findProduct(route.productId)
-                val isTopLevelOrdersTab = backStack.size == 2 && backStack.firstOrNull() == HomeRoute
+                val isTopLevelOrdersTab =
+                    backStack.size == 2 && backStack.firstOrNull() == HomeRoute
                 OrderDetailScreen(
                     invoiceId = route.invoiceId,
                     product = product,
@@ -195,6 +257,7 @@ fun FlooNavHost(
                 ProfileSwitchRoleScreen(
                     activeRole = appState.activeRole,
                     onRoleChange = appState::updateRole,
+                    onOpenSettings = { backStack.add(SettingsRoute) },
                     onOpenStoreDashboard = {
                         appState.updateRole(UserRole.LENDER)
                         backStack.add(StoreDashboardRoute)
@@ -206,6 +269,83 @@ fun FlooNavHost(
                         backStack.clearAndNavigateTo(LoginRoute)
                     },
                     onTabSelected = ::navigateTopTab,
+                )
+            }
+
+            entry<SettingsRoute> {
+                SettingsScreen(
+                    preferences = preferences,
+                    onBack = { backStack.removeLastOrNull() },
+                    onOpenChangePassword = { backStack.add(ChangePasswordRoute) },
+                    onOpenWhatsApp = { backStack.add(WhatsAppNumberRoute) },
+                    onOpenPayoutAccount = { backStack.add(PayoutAccountRoute) },
+                    onOpenTermsPrivacy = { backStack.add(TermsPrivacyRoute) },
+                    onToggleRentalDeadline = { enabled ->
+                        scope.launch { preferencesStore.setNotifyRentalDeadline(enabled) }
+                    },
+                    onToggleOrderStatus = { enabled ->
+                        scope.launch { preferencesStore.setNotifyOrderStatus(enabled) }
+                    },
+                    onToggleChatMessages = { enabled ->
+                        scope.launch { preferencesStore.setNotifyChatMessages(enabled) }
+                    },
+                    onTogglePromos = { enabled ->
+                        scope.launch { preferencesStore.setNotifyPromos(enabled) }
+                    },
+                    onSelectDefaultLocation = { location ->
+                        scope.launch { preferencesStore.updateDefaultLocation(location) }
+                    },
+                    onSelectLanguage = { language ->
+                        scope.launch { preferencesStore.updateAppLanguage(language) }
+                    },
+                    onConfirmDeleteAccount = {
+                        scope.launch {
+                            preferencesStore.clearAll()
+                            backStack.clear()
+                            backStack.add(LoginRoute)
+                        }
+                    },
+                )
+            }
+
+            entry<ChangePasswordRoute> {
+                ChangePasswordScreen(
+                    onBack = { backStack.removeLastOrNull() },
+                    onPasswordUpdated = { label ->
+                        scope.launch { preferencesStore.updatePasswordLastUpdated(label) }
+                    },
+                )
+            }
+
+            entry<WhatsAppNumberRoute> {
+                WhatsAppNumberScreen(
+                    currentNumber = preferences.whatsappNumber,
+                    onBack = { backStack.removeLastOrNull() },
+                    onSaveNumber = { number ->
+                        scope.launch { preferencesStore.updateWhatsAppNumber(number) }
+                    },
+                )
+            }
+
+            entry<PayoutAccountRoute> {
+                PayoutAccountScreen(
+                    preferences = preferences,
+                    onBack = { backStack.removeLastOrNull() },
+                    onSaveAccount = { bankName, accountNumber, accountHolder ->
+                        scope.launch {
+                            preferencesStore.updatePayoutAccount(
+                                bankName = bankName,
+                                accountNumber = accountNumber,
+                                accountHolder = accountHolder,
+                            )
+                        }
+                    },
+                )
+            }
+
+            entry<TermsPrivacyRoute> {
+                TermsPrivacyScreen(
+                    onBack = { backStack.removeLastOrNull() },
                 )
             }
 
@@ -239,7 +379,7 @@ fun FlooNavHost(
 private fun NavBackStack<NavKey>.navigateTopTab(tab: FlooBottomTab) {
     val target = when (tab) {
         FlooBottomTab.HOME -> HomeRoute
-        FlooBottomTab.ORDERS -> OrderDetailRoute()
+        FlooBottomTab.ORDERS -> OrdersRoute
         FlooBottomTab.CHAT -> ChatRoute
         FlooBottomTab.PROFILE -> ProfileRoute
     }

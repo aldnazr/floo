@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens 
+﻿package com.anydev.floo.ui.screens 
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.anydev.floo.core.icons.add
 import com.anydev.floo.data.FlooImageUrls
@@ -81,8 +80,7 @@ fun StoreDashboardScreen(
                                 modifier = Modifier
                                     .minimumInteractiveComponentSize()
                                     .clip(RoundedCornerShape(12.dp))
-                                    .clickable(onClick = onAddProduct)
-                                    .testTag("add_product_button"),
+                                    .clickable(onClick = onAddProduct),
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.primary,
                             ) {
@@ -338,8 +336,7 @@ fun StoreDashboardScreen(
                                     modifier = Modifier
                                         .minimumInteractiveComponentSize()
                                         .clip(RoundedCornerShape(8.dp))
-                                        .clickable { onManageProduct(product.id) }
-                                        .testTag("manage_product_${product.id}"),
+                                        .clickable { onManageProduct(product.id) },
                                     shape = RoundedCornerShape(8.dp),
                                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                                 ) {

@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens 
+﻿package com.anydev.floo.ui.screens 
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -44,7 +44,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -111,7 +110,6 @@ fun ProductDetailScreen(
                                 icon = share,
                                 contentDescription = "Bagikan produk",
                                 onClick = { showShareDialog = true },
-                                testTag = "share_product_button",
                             )
                         },
                     )
@@ -140,7 +138,6 @@ fun ProductDetailScreen(
                         FlooPrimaryButton(
                             text = "Sewa Sekarang",
                             onClick = { onRentNow(rentalDaysCount, dateRangeLabel, returnDeadlineLabel) },
-                            testTag = "rent_now_button",
                         )
                     }
                 }
@@ -495,8 +492,7 @@ fun ProductDetailScreen(
                                                 } else {
                                                     selectedDays + day
                                                 }
-                                            }
-                                            .testTag("calendar_day_$day"),
+                                            },
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Text(

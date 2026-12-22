@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens 
+﻿package com.anydev.floo.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.anydev.floo.core.icons.chevron_right
 import com.anydev.floo.core.icons.gavel
@@ -58,6 +57,7 @@ import com.anydev.floo.ui.theme.EmeraldTeal
 fun ProfileSwitchRoleScreen(
     activeRole: UserRole,
     onRoleChange: (UserRole) -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenStoreDashboard: () -> Unit,
     onOpenDisputeCenter: () -> Unit,
     onLogout: () -> Unit,
@@ -93,11 +93,7 @@ fun ProfileSwitchRoleScreen(
                         FlooCircleIconButton(
                             icon = settings,
                             contentDescription = "Pengaturan akun",
-                            onClick = {
-                                infoDialogTitle = "Pengaturan Akun"
-                                infoDialogMessage = "Preferensi notifikasi, privasi, dan mode simulasi Floo siap digunakan."
-                            },
-                            testTag = "profile_settings_button",
+                            onClick = onOpenSettings,
                         )
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -138,7 +134,9 @@ fun ProfileSwitchRoleScreen(
                                 modifier = Modifier
                                     .size(56.dp)
                                     .clip(CircleShape)
-                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                                    .border(
+                                        1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape
+                                    ),
                             )
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
@@ -156,7 +154,8 @@ fun ProfileSwitchRoleScreen(
                         TextButton(
                             onClick = {
                                 infoDialogTitle = "Ubah Profil"
-                                infoDialogMessage = "Data profil Nadia Pratama (Surabaya Barat) aktif pada mode simulasi UI."
+                                infoDialogMessage =
+                                    "Data profil Nadia Pratama (Surabaya Barat) aktif pada mode simulasi UI."
                             },
                         ) {
                             Text(
@@ -219,14 +218,12 @@ fun ProfileSwitchRoleScreen(
                                 selected = activeRole == UserRole.RENTER,
                                 onClick = { onRoleChange(UserRole.RENTER) },
                                 modifier = Modifier.weight(1f),
-                                testTag = "role_renter_button",
                             )
                             SegmentedTabButton(
                                 label = "Mode Penyewa",
                                 selected = activeRole == UserRole.LENDER,
                                 onClick = { onRoleChange(UserRole.LENDER) },
                                 modifier = Modifier.weight(1f),
-                                testTag = "role_lender_button",
                             )
                         }
                     }
@@ -279,31 +276,28 @@ fun ProfileSwitchRoleScreen(
                             label = "Alamat Pengiriman",
                             onClick = {
                                 infoDialogTitle = "Alamat Pengiriman Utama"
-                                infoDialogMessage = "Jl. Mayjen Sungkono No. 45, Surabaya Barat, Jawa Timur 60225"
+                                infoDialogMessage =
+                                    "Jl. Mayjen Sungkono No. 45, Surabaya Barat, Jawa Timur 60225"
                             },
-                            testTag = "menu_addresses",
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         ProfileMenuRow(
                             icon = storefront,
                             label = "Buka Dashboard Toko",
                             onClick = onOpenStoreDashboard,
-                            testTag = "menu_store_dashboard",
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         ProfileMenuRow(
                             icon = gavel,
                             label = "Pusat Resolusi Sengketa",
                             onClick = onOpenDisputeCenter,
-                            testTag = "menu_dispute_center",
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable(onClick = onLogout)
-                                .padding(horizontal = 16.dp, vertical = 16.dp)
-                                .testTag("logout_button"),
+                                .padding(horizontal = 16.dp, vertical = 16.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
@@ -379,14 +373,13 @@ private fun ProfileMenuRow(
     icon: ImageVector,
     label: String,
     onClick: () -> Unit,
-    testTag: String,
+    
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 16.dp)
-            .testTag(testTag),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

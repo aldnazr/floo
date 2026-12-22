@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens 
+﻿package com.anydev.floo.ui.screens 
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -45,7 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -130,14 +129,12 @@ fun ReturnClaimScreen(
                         selected = !showLenderPanel,
                         onClick = { showLenderPanel = false },
                         modifier = Modifier.weight(1f),
-                        testTag = "return_tab_renter",
                     )
                     SegmentedTabButton(
                         label = "Cek Kondisi (Pemilik)",
                         selected = showLenderPanel,
                         onClick = { showLenderPanel = true },
                         modifier = Modifier.weight(1f),
-                        testTag = "return_tab_lender",
                     )
                 }
 
@@ -202,8 +199,7 @@ fun ReturnClaimScreen(
                                         picker.launch(
                                             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                                         )
-                                    }
-                                    .testTag("upload_return_photo_button"),
+                                    },
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
@@ -259,8 +255,7 @@ fun ReturnClaimScreen(
                                         focusedContainerColor = MaterialTheme.colorScheme.surface,
                                     ),
                                     modifier = Modifier
-                                        .fillMaxWidth()
-                                        .testTag("return_resi_input"),
+                                        .fillMaxWidth(),
                                 )
                             }
                             FlooPrimaryButton(
@@ -271,7 +266,6 @@ fun ReturnClaimScreen(
                                     dialogMessage = "Nomor resi \"$resiText\" dicatat untuk pesanan $invoiceId. Pemilik akan memeriksa kondisi barang sebelum deposit dicairkan."
                                 },
                                 modifier = Modifier.fillMaxWidth(),
-                                testTag = "confirm_return_button",
                             )
                         }
                     }
@@ -320,7 +314,6 @@ fun ReturnClaimScreen(
                                     dialogMessage = "Pesanan $invoiceId selesai. Deposit dikembalikan 100% ke saldo simulasi peminjam."
                                 },
                                 modifier = Modifier.fillMaxWidth(),
-                                testTag = "release_deposit_button",
                             )
                             FlooOutlinedButton(
                                 text = "Bermasalah — Ajukan Klaim Deposit",
@@ -331,7 +324,6 @@ fun ReturnClaimScreen(
                                     dialogMessage = "Laporan kondisi untuk pesanan $invoiceId diteruskan ke Pusat Resolusi Sengketa Floo untuk peninjauan foto unboxing & kondisi akhir."
                                 },
                                 modifier = Modifier.fillMaxWidth(),
-                                testTag = "claim_deposit_button",
                             )
                         }
                     }
@@ -368,14 +360,12 @@ fun SegmentedTabButton(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    testTag: String? = null,
 ) {
     Surface(
         modifier = modifier
             .height(44.dp)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(8.dp),
         color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
     ) {
