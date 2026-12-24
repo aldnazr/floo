@@ -49,8 +49,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.anydev.floo.core.icons.photo_camera
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.formatShortDeposit
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.formatShortDeposit
 import com.anydev.floo.ui.components.FlooBadge
 import com.anydev.floo.ui.components.FlooCard
 import com.anydev.floo.ui.components.FlooContextualHeader

@@ -44,8 +44,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.anydev.floo.core.icons.chat_bubble
 import com.anydev.floo.core.icons.search
-import com.anydev.floo.data.ChatThread
-import com.anydev.floo.data.FlooMockData
+import com.anydev.floo.core.data.ChatThread
+import com.anydev.floo.core.data.FlooMockData
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooBottomNavBar
 import com.anydev.floo.ui.components.FlooBottomTab

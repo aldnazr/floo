@@ -1,4 +1,4 @@
-package com.anydev.floo.data
+package com.anydev.floo.core.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore

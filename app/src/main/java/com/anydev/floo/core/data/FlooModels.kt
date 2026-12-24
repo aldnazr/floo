@@ -1,4 +1,4 @@
-package com.anydev.floo.data
+package com.anydev.floo.core.data
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.anydev.floo.core.icons.directions_run

@@ -1,4 +1,4 @@
-package com.anydev.floo.ui.screens
+package com.anydev.floo.feature.home.presentation.screen
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -32,6 +32,7 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,20 +58,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.anydev.floo.core.icons.calendar_month
-import com.anydev.floo.core.icons.chat_bubble
 import com.anydev.floo.core.icons.inventory_2
 import com.anydev.floo.core.icons.keyboard_arrow_down
 import com.anydev.floo.core.icons.location_on
 import com.anydev.floo.core.icons.notifications
 import com.anydev.floo.core.icons.search
-import com.anydev.floo.data.ProductCategory
-import com.anydev.floo.data.RentalProduct
+import com.anydev.floo.core.data.ProductCategory
+import com.anydev.floo.core.data.RentalProduct
 import com.anydev.floo.ui.components.FlooBottomTab
 import com.anydev.floo.ui.components.FlooResponsiveContainer
-import com.anydev.floo.data.FlooMockData
-import com.anydev.floo.data.formatRupiah
-import com.anydev.floo.data.formatShortDeposit
+import com.anydev.floo.core.data.FlooMockData
+import com.anydev.floo.core.data.formatRupiah
+import com.anydev.floo.core.data.formatShortDeposit
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooBadge
 import com.anydev.floo.ui.components.FlooBottomNavBar
@@ -79,15 +81,20 @@ import com.anydev.floo.ui.components.FlooCircleIconButton
 import com.anydev.floo.ui.theme.EmeraldTeal
 import com.anydev.floo.ui.theme.WarmAmber
 import com.anydev.floo.core.icons.starFilled
+import com.anydev.floo.core.state.UiState
+import com.anydev.floo.feature.home.data.model.ProductResponse
+import com.anydev.floo.feature.home.presentation.viewmodel.ProductViewModel
 
 @Composable
 fun HomeDiscoveryScreen(
+    viewModel: ProductViewModel = hiltViewModel(),
     products: List<RentalProduct>,
     selectedLocation: String,
     onLocationChange: (String) -> Unit,
     onProductClick: (String) -> Unit,
     onTabSelected: (FlooBottomTab) -> Unit,
 ) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val searchState = rememberTextFieldState()
     val searchQuery = searchState.text.toString()
     var selectedCategory by remember { mutableStateOf(ProductCategory.ALL) }
@@ -102,8 +109,7 @@ fun HomeDiscoveryScreen(
             val q = searchQuery.trim()
             val matchQuery =
                 q.isEmpty() || title.contains(q, ignoreCase = true) || ownerName.contains(
-                    q,
-                    ignoreCase = true
+                    q, ignoreCase = true
                 )
             matchCat && matchQuery
         }
@@ -281,8 +287,7 @@ fun HomeDiscoveryScreen(
                                         contentPadding = PaddingValues(
                                             horizontal = 10.dp, vertical = 0.dp
                                         ),
-                                        modifier = Modifier
-                                            .height(32.dp),
+                                        modifier = Modifier.height(32.dp),
                                     ) {
                                         Icon(
                                             imageVector = calendar_month,
@@ -301,8 +306,7 @@ fun HomeDiscoveryScreen(
                         }
                     }
                     HorizontalDivider(
-                        thickness = 0.75.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant
+                        thickness = 0.75.dp, color = MaterialTheme.colorScheme.outlineVariant
                     )
                 }
             },
@@ -323,7 +327,6 @@ fun HomeDiscoveryScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
-                // Horizontal category pills
                 item {
                     Row(
                         modifier = Modifier
@@ -385,7 +388,6 @@ fun HomeDiscoveryScreen(
                     }
                 }
 
-                // Section header
                 item {
                     Row(
                         modifier = Modifier
@@ -408,65 +410,102 @@ fun HomeDiscoveryScreen(
                     }
                 }
 
-                if (filteredProducts.isEmpty()) {
-                    item {
-                        Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                            FlooCard {
-                                Column(
+                when (val state = uiState) {
+                    UiState.Loading -> {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 32.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                CircularProgressIndicator()
+                            }
+                        }
+                    }
+
+                    is UiState.Error -> {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 16.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = state.message,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error,
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+                    }
+
+                    is UiState.Success -> {
+                        val products = state.data.data
+                        if (products.isEmpty()) {
+                            item {
+                                Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                                    FlooCard {
+                                        Column(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(24.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            Icon(
+                                                imageVector = inventory_2,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.size(32.dp),
+                                            )
+                                            Text(
+                                                text = "Belum ada barang di kategori ini",
+                                                style = MaterialTheme.typography.titleSmall,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                textAlign = TextAlign.Center,
+                                            )
+                                            Text(
+                                                text = "Coba pilih kategori lain atau perluas area pencarianmu.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                textAlign = TextAlign.Center,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            val rows = products.chunked(2)
+                            items(rows.size) { rowIndex ->
+                                val pair = rows[rowIndex]
+                                Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(24.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        .height(IntrinsicSize.Max)
+                                        .padding(horizontal = 16.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
-                                    Icon(
-                                        imageVector = inventory_2,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(32.dp),
-                                    )
-                                    Text(
-                                        text = "Belum ada barang di kategori ini",
-                                        style = MaterialTheme.typography.titleSmall,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        textAlign = TextAlign.Center,
-                                    )
-                                    Text(
-                                        text = "Coba pilih kategori lain atau perluas area pencarianmu.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        textAlign = TextAlign.Center,
-                                    )
+                                    pair.forEach { product ->
+                                        ProductGridCard(
+                                            product = product,
+                                            onClick = { onProductClick(product.id) },
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .fillMaxHeight(),
+                                        )
+                                    }
+                                    if (pair.size == 1) {
+                                        Spacer(modifier = Modifier.weight(1f))
+                                    }
                                 }
                             }
                         }
                     }
-                } else {
-                    val rows = filteredProducts.chunked(2)
-                    items(rows.size) { rowIndex ->
-                        val pair = rows[rowIndex]
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(IntrinsicSize.Max)
-                                .padding(horizontal = 16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            pair.forEach { product ->
-                                ProductGridCard(
-                                    product = product,
-                                    onClick = { onProductClick(product.id) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .fillMaxHeight(),
-                                )
-                            }
-                            if (pair.size == 1) {
-                                Spacer(modifier = Modifier.weight(1f))
-                            }
-                        }
-                    }
                 }
+
             }
         }
     }
@@ -557,7 +596,7 @@ fun HomeDiscoveryScreen(
 
 @Composable
 private fun ProductGridCard(
-    product: RentalProduct,
+    product: ProductResponse.Data,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -577,7 +616,7 @@ private fun ProductGridCard(
                     .background(MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
                 FlooAsyncImage(
-                    url = product.imageUrls.firstOrNull().orEmpty(),
+                    url = product.imagesJson?.firstOrNull().orEmpty(),
                     contentDescription = product.title,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -598,7 +637,7 @@ private fun ProductGridCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "${formatRupiah(product.dailyPrice)}/hari",
+                        text = "${formatRupiah(product.pricePerDay)}/hari",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
@@ -609,37 +648,37 @@ private fun ProductGridCard(
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     FlooBadge(
-                        text = formatShortDeposit(product.deposit),
+                        text = formatShortDeposit(product.depositAmount),
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
                         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Icon(
-                                imageVector = starFilled,
-                                contentDescription = "Rating",
-                                tint = WarmAmber,
-                                modifier = Modifier.size(14.dp),
-                            )
-                            Text(
-                                text = product.rating.toString(),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Text(
-                            text = "${product.distanceKm} km",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+//                    Row(
+//                        modifier = Modifier.fillMaxWidth(),
+//                        horizontalArrangement = Arrangement.SpaceBetween,
+//                        verticalAlignment = Alignment.CenterVertically,
+//                    ) {
+//                        Row(
+//                            verticalAlignment = Alignment.CenterVertically,
+//                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+//                        ) {
+//                            Icon(
+//                                imageVector = starFilled,
+//                                contentDescription = "Rating",
+//                                tint = WarmAmber,
+//                                modifier = Modifier.size(14.dp),
+//                            )
+//                            Text(
+//                                text = product.rating.toString(),
+//                                style = MaterialTheme.typography.bodySmall,
+//                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+//                            )
+//                        }
+//                        Text(
+//                            text = "${product.distanceKm} km",
+//                            style = MaterialTheme.typography.bodySmall,
+//                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+//                        )
+//                    }
                 }
             }
         }

@@ -48,10 +48,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.anydev.floo.core.icons.receipt_long
 import com.anydev.floo.core.icons.schedule
-import com.anydev.floo.data.OrderRecord
-import com.anydev.floo.data.OrderStatus
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.formatRupiah
+import com.anydev.floo.core.data.OrderRecord
+import com.anydev.floo.core.data.OrderStatus
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.formatRupiah
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooBottomNavBar
 import com.anydev.floo.ui.components.FlooBottomTab

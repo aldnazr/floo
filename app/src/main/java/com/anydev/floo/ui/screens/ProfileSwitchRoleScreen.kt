@@ -42,8 +42,8 @@ import com.anydev.floo.core.icons.logout
 import com.anydev.floo.core.icons.settings
 import com.anydev.floo.core.icons.storefront
 import com.anydev.floo.core.icons.swap_horiz
-import com.anydev.floo.data.FlooImageUrls
-import com.anydev.floo.data.UserRole
+import com.anydev.floo.core.data.FlooImageUrls
+import com.anydev.floo.core.data.UserRole
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooBadge
 import com.anydev.floo.ui.components.FlooBottomNavBar

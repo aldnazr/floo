@@ -1,12 +1,5 @@
 package com.anydev.floo.navigation
 
-import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,21 +8,23 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.anydev.floo.data.FlooMockData
-import com.anydev.floo.data.FlooPreferencesStore
-import com.anydev.floo.data.FlooUserPreferences
-import com.anydev.floo.data.UserRole
+import com.anydev.floo.core.data.FlooMockData
+import com.anydev.floo.core.data.FlooPreferencesStore
+import com.anydev.floo.core.data.FlooUserPreferences
+import com.anydev.floo.core.data.UserRole
 import com.anydev.floo.state.FlooAppState
 import com.anydev.floo.state.rememberFlooAppState
 import com.anydev.floo.ui.components.FlooBottomTab
 import com.anydev.floo.ui.screens.ChatInboxScreen
 import com.anydev.floo.ui.screens.CheckoutScreen
-import com.anydev.floo.ui.screens.HomeDiscoveryScreen
+import com.anydev.floo.feature.home.presentation.screen.HomeDiscoveryScreen
 import com.anydev.floo.ui.screens.LoginScreen
 import com.anydev.floo.ui.screens.ManageProductScreen
 import com.anydev.floo.ui.screens.OrderDetailScreen
@@ -74,16 +69,19 @@ fun FlooNavHost(
             if (backStack.size > 1) {
                 backStack.removeLastOrNull()
             }
-        },
-        transitionSpec = {
-            ContentTransform(
-                targetContentEnter = fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 8 },
-                initialContentExit = fadeOut(tween(150)),
-            )
-        },
-        popTransitionSpec = {
-            fadeIn(tween(180)) togetherWith (fadeOut(tween(150)) + slideOutHorizontally(tween(180)) { it / 8 })
-        },
+        },entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator()
+        ),
+//        transitionSpec = {
+//            ContentTransform(
+//                targetContentEnter = fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 8 },
+//                initialContentExit = fadeOut(tween(150)),
+//            )
+//        },
+//        popTransitionSpec = {
+//            fadeIn(tween(180)) togetherWith (fadeOut(tween(150)) + slideOutHorizontally(tween(180)) { it / 8 })
+//        },
         entryProvider = entryProvider {
             entry<LoginRoute> {
                 LoginScreen(

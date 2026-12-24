@@ -45,10 +45,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.FlooImageUrls
-import com.anydev.floo.data.formatRupiah
-import com.anydev.floo.data.parseRupiahDigits
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.FlooImageUrls
+import com.anydev.floo.core.data.formatRupiah
+import com.anydev.floo.core.data.parseRupiahDigits
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooCard
 import com.anydev.floo.ui.components.FlooContextualHeader

@@ -35,9 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.anydev.floo.data.FlooMockData
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.formatRupiah
+import com.anydev.floo.core.data.FlooMockData
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.formatRupiah
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooCard
 import com.anydev.floo.ui.components.FlooContextualHeader

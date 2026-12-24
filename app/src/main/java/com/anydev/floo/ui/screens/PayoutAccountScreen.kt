@@ -45,8 +45,8 @@ import androidx.compose.ui.unit.dp
 import com.anydev.floo.core.icons.account_balance
 import com.anydev.floo.core.icons.check_circle
 import com.anydev.floo.core.icons.error
-import com.anydev.floo.data.FlooMockData
-import com.anydev.floo.data.FlooUserPreferences
+import com.anydev.floo.core.data.FlooMockData
+import com.anydev.floo.core.data.FlooUserPreferences
 import com.anydev.floo.ui.components.FlooCard
 import com.anydev.floo.ui.components.FlooContextualHeader
 import com.anydev.floo.ui.components.FlooPrimaryButton

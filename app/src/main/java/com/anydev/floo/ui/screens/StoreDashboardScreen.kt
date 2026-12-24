@@ -39,10 +39,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.anydev.floo.core.icons.add
-import com.anydev.floo.data.FlooImageUrls
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.formatRupiah
-import com.anydev.floo.data.formatShortDeposit
+import com.anydev.floo.core.data.FlooImageUrls
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.formatRupiah
+import com.anydev.floo.core.data.formatShortDeposit
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooBadge
 import com.anydev.floo.ui.components.FlooCard

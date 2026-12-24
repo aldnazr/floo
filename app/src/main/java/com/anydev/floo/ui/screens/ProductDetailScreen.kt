@@ -56,8 +56,8 @@ import com.anydev.floo.core.icons.starFilled
 import com.anydev.floo.core.icons.verified_user
 import com.anydev.floo.ui.theme.EmeraldTeal
 import com.anydev.floo.ui.theme.WarmAmber
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.formatRupiah
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.formatRupiah
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooBadge
 import com.anydev.floo.ui.components.FlooCard

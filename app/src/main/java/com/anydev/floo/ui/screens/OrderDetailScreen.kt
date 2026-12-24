@@ -47,9 +47,9 @@ import com.anydev.floo.core.icons.photo_camera
 import com.anydev.floo.core.icons.schedule
 import com.anydev.floo.core.icons.timelapse
 import com.anydev.floo.core.icons.verified_user
-import com.anydev.floo.data.FlooMockData
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.formatRupiah
+import com.anydev.floo.core.data.FlooMockData
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.formatRupiah
 import com.anydev.floo.ui.components.FlooAsyncImage
 import com.anydev.floo.ui.components.FlooBadge
 import com.anydev.floo.ui.components.FlooBottomNavBar

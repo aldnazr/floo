@@ -6,9 +6,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.anydev.floo.data.FlooMockData
-import com.anydev.floo.data.RentalProduct
-import com.anydev.floo.data.UserRole
+import com.anydev.floo.core.data.FlooMockData
+import com.anydev.floo.core.data.RentalProduct
+import com.anydev.floo.core.data.UserRole
 
 @Stable
 class FlooAppState(
